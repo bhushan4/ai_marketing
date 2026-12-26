@@ -4,6 +4,8 @@ Agent skills for running marketing as one system: shared context at the bottom, 
 
 Based on the ideas in Greg Isenberg's free booklet [*How to Become a Marketing Engineer*](https://x.com/gregisenberg/status/2135741839420596348) (2027 edition). The booklet is a textbook and does not ship skills. These are an independent interpretation, written from scratch, and are not affiliated with or endorsed by the author.
 
+**New here?** Follow [HOW.md](HOW.md), a step-by-step guide from setup to your first results.
+
 ## Skills
 
 | Skill | What it does | Chapter |
