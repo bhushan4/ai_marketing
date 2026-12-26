@@ -12,6 +12,7 @@ Based on the ideas in Greg Isenberg's free booklet [*How to Become a Marketing E
 | [marketing-brain](skills/marketing-brain/SKILL.md) | Six short context files every agent reads | 3 |
 | [idea-ledger](skills/idea-ledger/SKILL.md) | One ID per idea, and the payback table | 3 |
 | [customer-research](skills/customer-research/SKILL.md) | Mine calls, tickets and reviews for verified quotes | 4 |
+| [market-data](skills/market-data/SKILL.md) | Pull public reviews, threads and rival ads through Monid (paid per call) | Added, not in the booklet |
 | [angle-positioning](skills/angle-positioning/SKILL.md) | Score angles and write four-line positioning | 4 |
 | [one-idea-campaign](skills/one-idea-campaign/SKILL.md) | One brief, ten channels, two weeks | 5 |
 | [content-from-recording](skills/content-from-recording/SKILL.md) | A week of content from one recording, plus hook tests | 6 |
@@ -40,6 +41,15 @@ In Claude Code:
 
 Or copy single folders from `skills/` into `~/.claude/skills/` (all projects) or `.claude/skills/` (one project).
 
+## Keys and settings
+
+All keys live in one file, `.env`, which git ignores. Only `market-data` needs one.
+
+```
+cp .env.example .env      # then add your key in an editor
+python3 skills/market-data/scripts/monid.py check
+```
+
 ## Where to start
 
 1. `marketing-brain`, even if each file is three lines
@@ -48,12 +58,14 @@ Or copy single folders from `skills/` into `~/.claude/skills/` (all projects) or
 
 ## Scripts
 
-Python 3.9+, standard library only. None of them sends, publishes or spends anything.
+Python 3.9+, standard library only. None of them sends or publishes anything. Only `monid.py run` spends money, and it refuses runs estimated above the limit in `.env`.
 
 | Script | Purpose |
 |---|---|
 | `idea-ledger/scripts/idea_id.py` | Build campaign names and tag exports with idea IDs |
 | `customer-research/scripts/verify_quotes.py` | Check that quotes appear word for word in their sources |
+| `market-data/scripts/monid.py` | Search, price and run Monid data tools |
+| `market-data/scripts/to_sources.py` | Turn downloaded reviews into one masked source file each |
 | `ai-visibility-tracker/scripts/summarise.py` | Summarise weekly AI answer logs |
 | `ad-budget-rules/scripts/ad_rules.py` | Apply the budget rules to an export |
 
